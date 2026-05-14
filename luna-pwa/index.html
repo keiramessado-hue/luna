@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0a1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Luna" />
+  <meta name="description" content="Your cycle, beautifully understood." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Luna — Cycle Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- SPLASH -->
+    <div id="splash" class="splash">
+      <div class="splash-moon">
+        <svg viewBox="0 0 100 100" width="90" height="90">
+          <defs>
+            <radialGradient id="mg" cx="40%" cy="40%">
+              <stop offset="0%" stop-color="#c4a8f0"/>
+              <stop offset="100%" stop-color="#7c5cbf"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="50" r="46" fill="url(#mg)" opacity="0.15"/>
+          <circle cx="50" cy="50" r="34" fill="url(#mg)" opacity="0.25"/>
+          <path d="M65 20 Q80 50 65 80 Q30 70 30 50 Q30 30 65 20Z" fill="#c4a8f0" opacity="0.9"/>
+        </svg>
+      </div>
+      <div class="splash-title">Luna</div>
+      <div class="splash-sub">your cycle, understood</div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main" class="main hidden">
+
+      <!-- SCREENS -->
+      <div class="screens">
+
+        <!-- HOME -->
+        <div class="screen active" id="s-home">
+          <div class="topbar">
+            <div>
+              <div class="topbar-date" id="today-date"></div>
+              <div class="topbar-title">Good <span id="greeting-time"></span></div>
+            </div>
+            <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="notif-dot"></span></button>
+          </div>
+          <div class="scroll-content">
+            <div class="phase-card" id="phase-card">
+              <div class="phase-card-bg" id="phase-card-bg"></div>
+              <div class="phase-card-content">
+                <div class="cycle-arc-wrap">
+                  <svg class="cycle-arc-svg" viewBox="0 0 200 110" aria-hidden="true">
+                    <path class="arc-track" d="M 15 95 A 85 85 0 0 1 185 95" fill="none" stroke-width="10" stroke-linecap="round"/>
+                    <path class="arc-fill" id="arc-fill" d="M 15 95 A 85 85 0 0 1 185 95" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="267" stroke-dashoffset="70"/>
+                    <circle class="arc-dot" id="arc-dot" cx="162" cy="38" r="9"/>
+                    <text x="100" y="72" text-anchor="middle" class="arc-day-num" id="arc-day">18</text>
+                    <text x="100" y="88" text-anchor="middle" class="arc-day-label">of 28 days</text>
+                  </svg>
+                </div>
+                <div class="phase-name" id="phase-name">Luteal phase</div>
+                <div class="phase-range" id="phase-range">Days 15–28 · winding down</div>
+                <div class="phase-desc" id="phase-desc">Progesterone peaks then falls. Embrace rest, reflection, and nourishing warmth.</div>
+              </div>
+            </div>
+
+            <div class="section-label">Today's highlights</div>
+            <div class="highlight-cards" id="highlights"></div>
+
+            <div class="section-label">Hormones right now</div>
+            <div class="hormone-grid" id="hormone-grid"></div>
+
+            <div class="section-label">Your 28-day cycle</div>
+            <div class="phase-strip-card">
+              <div class="phase-strip" id="phase-strip"></div>
+              <div class="phase-strip-labels">
+                <span>Menstrual</span><span>Follicular</span><span>Ovulation</span><span class="active-label">Luteal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOG -->
+        <div class="screen" id="s-log">
+          <div class="topbar">
+            <div>
+              <div class="topbar-date" id="log-date"></div>
+              <div class="topbar-title">Daily log</div>
+            </div>
+            <div class="day-badge">Day 18</div>
+          </div>
+          <div class="scroll-content">
+            <div class="log-card">
+              <div class="log-card-title">How are you feeling?</div>
+              <div class="log-sub">Mood</div>
+              <div class="mood-grid" id="mood-grid">
+                <button class="mood-btn selected" data-mood="good"><span class="mood-emoji">😊</span><span>Good</span></button>
+                <button class="mood-btn" data-mood="low"><span class="mood-emoji">😔</span><span>Low</span></button>
+                <button class="mood-btn" data-mood="irritable"><span class="mood-emoji">😤</span><span>Irritable</span></button>
+                <button class="mood-btn" data-mood="anxious"><span class="mood-emoji">😰</span><span>Anxious</span></button>
+              </div>
+            </div>
+
+            <div class="log-card">
+              <div class="log-sub">Energy level</div>
+              <div class="energy-row">
+                <span class="energy-label">Low</span>
+                <div class="energy-dots" id="energy-dots">
+                  <button class="e-dot" data-e="1" aria-label="Energy 1"></button>
+                  <button class="e-dot" data-e="2" aria-label="Energy 2"></button>
+                  <button class="e-dot active" data-e="3" aria-label="Energy 3"></button>
+                  <button class="e-dot" data-e="4" aria-label="Energy 4"></button>
+                  <button class="e-dot" data-e="5" aria-label="Energy 5"></button>
+                </div>
+                <span class="energy-label">High</span>
+              </div>
+            </div>
+
+            <div class="log-card">
+              <div class="log-sub">Symptoms</div>
+              <div class="symptom-grid" id="symptom-grid">
+                <button class="sym-btn" data-s="bloating">Bloating</button>
+                <button class="sym-btn active" data-s="cramps">Cramps</button>
+                <button class="sym-btn" data-s="headache">Headache</button>
+                <button class="sym-btn" data-s="tender">Tender breasts</button>
+                <button class="sym-btn active" data-s="cravings">Cravings</button>
+                <button class="sym-btn" data-s="fatigue">Fatigue</button>
+                <button class="sym-btn" data-s="acne">Acne</button>
+                <button class="sym-btn" data-s="insomnia">Insomnia</button>
+              </div>
+            </div>
+
+            <div class="log-card">
+              <div class="log-sub">Flow</div>
+              <div class="flow-row" id="flow-row">
+                <button class="flow-btn active" data-f="none">None</button>
+                <button class="flow-btn" data-f="light">Light</button>
+                <button class="flow-btn" data-f="medium">Medium</button>
+                <button class="flow-btn" data-f="heavy">Heavy</button>
+              </div>
+            </div>
+
+            <div class="log-card">
+              <div class="log-sub">Notes</div>
+              <textarea class="log-textarea" placeholder="Sleep quality, anything notable…" rows="3"></textarea>
+            </div>
+
+            <button class="save-btn" id="save-btn">
+              <i class="ti ti-check"></i> Save today's log
+            </button>
+            <div class="save-confirm hidden" id="save-confirm">
+              <i class="ti ti-circle-check"></i> Logged! Great job tracking.
+            </div>
+          </div>
+        </div>
+
+        <!-- PLAN -->
+        <div class="screen" id="s-plan">
+          <div class="topbar">
+            <div>
+              <div class="topbar-title">Your plan</div>
+              <div class="topbar-date">Luteal phase · Day 18</div>
+            </div>
+            <div class="phase-badge luteal">Luteal</div>
+          </div>
+          <div class="scroll-content">
+            <div class="info-banner">
+              <i class="ti ti-sparkles"></i>
+              Recommendations adapt to your logged symptoms each day.
+            </div>
+
+            <div class="plan-section-head">
+              <i class="ti ti-salad"></i> Diet focus
+            </div>
+            <div class="plan-card" id="diet-card"></div>
+
+            <div class="plan-section-head">
+              <i class="ti ti-run"></i> Workout plan
+            </div>
+            <div class="plan-card" id="workout-card"></div>
+
+            <div class="plan-section-head">
+              <i class="ti ti-heart"></i> Self-care
+            </div>
+            <div class="plan-card" id="selfcare-card"></div>
+          </div>
+        </div>
+
+        <!-- LEARN -->
+        <div class="screen" id="s-learn">
+          <div class="topbar">
+            <div>
+              <div class="topbar-title">Learn</div>
+              <div class="topbar-date">Evidence-based</div>
+            </div>
+          </div>
+          <div class="scroll-content">
+            <div class="filter-row" id="filter-row">
+              <button class="filter-btn" data-f="all">All</button>
+              <button class="filter-btn active" data-f="luteal">Luteal</button>
+              <button class="filter-btn" data-f="follicular">Follicular</button>
+              <button class="filter-btn" data-f="ovulatory">Ovulatory</button>
+            </div>
+            <div class="articles" id="articles"></div>
+          </div>
+        </div>
+
+        <!-- CYCLE -->
+        <div class="screen" id="s-cycle">
+          <div class="topbar">
+            <div>
+              <div class="topbar-title" id="cal-month">May 2026</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="icon-btn" id="prev-month" aria-label="Previous month"><i class="ti ti-chevron-left"></i></button>
+              <button class="icon-btn" id="next-month" aria-label="Next month"><i class="ti ti-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="scroll-content">
+            <div class="cal-card">
+              <div class="cal-weekdays">
+                <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+              <div class="cal-legend" id="cal-legend">
+                <div class="leg-item"><div class="leg-dot" style="background:#e8b4c8"></div>Menstrual</div>
+                <div class="leg-item"><div class="leg-dot" style="background:#8ecfb8"></div>Follicular</div>
+                <div class="leg-item"><div class="leg-dot" style="background:#e8c97a"></div>Ovulatory</div>
+                <div class="leg-item"><div class="leg-dot" style="background:#a98fdb"></div>Luteal</div>
+                <div class="leg-item"><div class="leg-dot" style="background:#c4a8f0;outline:2px solid #c4a8f0"></div>Today</div>
+              </div>
+            </div>
+
+            <div class="stats-grid" id="stats-grid"></div>
+
+            <button class="log-period-btn" id="log-period-btn">
+              <i class="ti ti-plus"></i> Log period start date
+            </button>
+          </div>
+        </div>
+
+      </div><!-- end .screens -->
+
+      <!-- BOTTOM NAV -->
+      <nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-tab="home" aria-label="Home">
+          <i class="ti ti-home"></i><span>Home</span>
+        </button>
+        <button class="nav-item" data-tab="log" aria-label="Log">
+          <i class="ti ti-edit"></i><span>Log</span>
+        </button>
+        <button class="nav-item" data-tab="plan" aria-label="Plan">
+          <i class="ti ti-sparkles"></i><span>Plan</span>
+        </button>
+        <button class="nav-item" data-tab="learn" aria-label="Learn">
+          <i class="ti ti-book"></i><span>Learn</span>
+        </button>
+        <button class="nav-item" data-tab="cycle" aria-label="Cycle">
+          <i class="ti ti-calendar"></i><span>Cycle</span>
+        </button>
+      </nav>
+
+    </div><!-- end #main -->
+
+  </div><!-- end #app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
